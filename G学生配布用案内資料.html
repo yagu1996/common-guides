@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>課題ファイルの保存と Google Classroom 提出ガイド</title>
+<style>
+  :root {
+    color-scheme: light;
+    --primary: #1e3a8a;
+    --iphone: #0284c7;
+    --android: #15803d;
+    --windows: #4338ca;
+    --warn: #b45309;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 2.05;
+    padding: 20px 14px 48px;
+  }
+  ruby { ruby-align: center; }
+  rt { font-size: 0.58em; color: #475569; font-weight: normal; }
+  .header-banner rt, .tab-btn.active rt, .badge rt, .route-tag rt {
+    color: #f1f5f9;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  /* ヘッダー */
+  .header-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+    color: #ffffff;
+    padding: 22px 24px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .header-banner h1 {
+    font-size: 1.55rem;
+    line-height: 1.85;
+    margin-bottom: 6px;
+  }
+  .header-banner p {
+    font-size: 0.98rem;
+    opacity: 0.95;
+    line-height: 1.85;
+  }
+
+  /* 共通の重要ルール枠 */
+  .alert-box {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-left: 7px solid var(--warn);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+  }
+  .alert-title {
+    font-weight: bold;
+    color: var(--warn);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+
+  /* ダークモード解除案内枠 */
+  .display-box {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-left: 7px solid #2563eb;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.96rem;
+  }
+  .display-title {
+    font-weight: bold;
+    color: #1e3a8a;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  /* 端末切り替えタブ（画面表示用） */
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-size: 1.02rem;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 1.8;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #f1f5f9; }
+  .tab-btn.active[data-target="iphone"] {
+    background: var(--iphone); color: #fff; border-color: var(--iphone);
+  }
+  .tab-btn.active[data-target="android"] {
+    background: var(--android); color: #fff; border-color: var(--android);
+  }
+  .tab-btn.active[data-target="windows"] {
+    background: var(--windows); color: #fff; border-color: var(--windows);
+  }
+
+  /* セクションカード */
+  .device-section {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  }
+  .device-section.active { display: block; }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 3px solid var(--primary);
+  }
+  .sec-iphone .sec-header { border-bottom-color: var(--iphone); }
+  .sec-android .sec-header { border-bottom-color: var(--android); }
+  .sec-windows .sec-header { border-bottom-color: var(--windows); }
+
+  .sec-header h2 {
+    font-size: 1.35rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .route-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .route-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: bold;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .sec-iphone .route-tag { background: var(--iphone); }
+  .sec-android .route-tag { background: var(--android); }
+  .sec-windows .route-tag { background: var(--windows); }
+
+  .route-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #0f172a;
+  }
+
+  /* ステップリスト */
+  .step-list {
+    list-style: none;
+    padding: 0;
+  }
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .badge {
+    flex-shrink: 0;
+    background: #334155;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.88rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .ui-key {
+    display: inline-block;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+    font-weight: bold;
+    padding: 0 8px;
+    border-radius: 6px;
+    margin: 0 2px;
+    font-size: 0.95em;
+  }
+
+  /* 困ったときのヒント枠 */
+  .help-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 6px solid #16a34a;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+  .help-title {
+    font-weight: bold;
+    color: #166534;
+    margin-bottom: 6px;
+  }
+
+  /* 共通の最終手段（コピー提出） */
+  .fallback-section {
+    background: #ffffff;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 20px;
+  }
+  .fallback-section h3 {
+    font-size: 1.15rem;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .tab-bar { grid-template-columns: 1fr; }
+    .device-section { padding: 16px 14px; }
+  }
+
+  /* A4印刷・PDF保存時に3機種すべてを見切れず出力する設定 */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #ffffff; padding: 0; font-size: 10.5pt; line-height: 1.85; }
+    .container { max-width: 100%; }
+    .tab-bar { display: none !important; }
+    .header-banner {
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      box-shadow: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .alert-box, .display-box, .help-box, .route-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .device-section {
+      display: block !important;
+      box-shadow: none;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .fallback-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ヘッダー -->
+  <div class="header-banner">
+    <h1>📱💻 <ruby>課題<rt>かだい</rt></ruby>ファイルの<ruby>保存<rt>ほぞん</rt></ruby>と Google Classroom <ruby>提出<rt>ていしゅつ</rt></ruby>ガイド</h1>
+    <p><ruby>自分<rt>じぶん</rt></ruby>が<ruby>使<rt>つか</rt></ruby>っているスマートフォンやパソコンの<ruby>手順<rt>てじゅん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>確実<rt>かくじつ</rt></ruby>に<ruby>提出<rt>ていしゅつ</rt></ruby>しましょう。</p>
+  </div>
+
+  <!-- 最初に確認する共通の注意点 -->
+  <div class="alert-box">
+    <div class="alert-title">⚠️ <ruby>最初<rt>さいしょ</rt></ruby>にかならず<ruby>確認<rt>かくにん</rt></ruby>してください（とても<ruby>大切<rt>たいせつ</rt></ruby>！）</div>
+    1. LINE や QRコード<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りアプリの<ruby>画面<rt>がめん</rt></ruby>のまま<ruby>開<rt>ひら</rt></ruby>くと、ファイルが<ruby>保存<rt>ほぞん</rt></ruby>できません。<strong>iPhone は「Safari」</strong>、<strong>Android や パソコンは「Chrome」または「Edge」</strong>で<ruby>開<rt>ひら</rt></ruby>いてください。<br>
+    2. ワークシートの<ruby>一番上<rt>いちばんうえ</rt></ruby>にある<strong>「①クラス<ruby>名<rt>めい</rt></ruby>」「②<ruby>学籍<rt>がくせき</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>」「③<ruby>氏名<rt>しめい</rt></ruby>」</strong>をすべて<ruby>入力<rt>にゅうりょく</rt></ruby>してから<strong>【5】Classroom</strong>タブを<ruby>開<rt>ひら</rt></ruby>いてください。
+  </div>
+
+  <!-- ダークモード解除の案内 -->
+  <div class="display-box">
+    <div class="display-title">☀️ <ruby>画面<rt>がめん</rt></ruby>が<ruby>黒<rt>くろ</rt></ruby>くなって<ruby>文字<rt>もじ</rt></ruby>が<ruby>読<rt>よ</rt></ruby>みにくいときは？（ダークモードの<ruby>解除<rt>かいじょ</rt></ruby>）</div>
+    スマートフォンやパソコンの<ruby>画面<rt>がめん</rt></ruby><ruby>設定<rt>せってい</rt></ruby>を<strong>「ダークモード（<ruby>暗<rt>くら</rt></ruby>い<ruby>画面<rt>がめん</rt></ruby>）」</strong>にしていると、<ruby>背景<rt>はいけい</rt></ruby>と<ruby>文字<rt>もじ</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>が<ruby>重<rt>かさ</rt></ruby>なって<ruby>見<rt>み</rt></ruby>えにくくなることがあります。<ruby>次<rt>つぎ</rt></ruby>のどちらかの<ruby>方法<rt>ほうほう</rt></ruby>で<strong>「ライトモード（<ruby>明<rt>あか</rt></ruby>るい<ruby>画面<rt>がめん</rt></ruby>）」</strong>に<ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>えてください。<br>
+    ・<strong>アプリ<ruby>内<rt>ない</rt></ruby>で<ruby>変<rt>か</rt></ruby>える（おすすめ）：</strong>アプリ<ruby>画面<rt>がめん</rt></ruby>の<ruby>右上<rt>みぎうえ</rt></ruby>にある<span class="ui-key">⋮</span>（メニュー）をおし、<span class="ui-key">Settings</span>▶「Choose app theme」で<span class="ui-key">Light</span>を<ruby>選<rt>えら</rt></ruby>びます。<br>
+    ・<strong>スマホ・PCの<ruby>設定<rt>せってい</rt></ruby>で<ruby>解除<rt>かいじょ</rt></ruby>する：</strong><br>
+     🍎 <strong>iPhone：</strong>「<ruby>設定<rt>せってい</rt></ruby>」▶「<ruby>画面<rt>がめん</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>と<ruby>明<rt>あか</rt></ruby>るさ」▶<strong>「ライト」</strong>を<ruby>選<rt>えら</rt></ruby>びます。<br>
+     🤖 <strong>Android：</strong>「<ruby>設定<rt>せってい</rt></ruby>」▶「ディスプレイ」▶<strong>「ダークテーマ（ダークモード）」をオフ</strong>にします。<br>
+     💻 <strong>Windows PC：</strong>「<ruby>設定<rt>せってい</rt></ruby>」▶「<ruby>個人用<rt>こじんよう</rt></ruby><ruby>設定<rt>せってい</rt></ruby>」▶「<ruby>色<rt>いろ</rt></ruby>」▶ モードを<strong>「ライト」</strong>にします。
+  </div>
+
+  <!-- 端末切り替えボタン（画面閲覧時のみ表示） -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-target="iphone" onclick="switchDevice('iphone')">
+      🍎 iPhone を<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>
+    </button>
+    <button class="tab-btn" data-target="android" onclick="switchDevice('android')">
+      🤖 Android を<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>
+    </button>
+    <button class="tab-btn" data-target="windows" onclick="switchDevice('windows')">
+      💻 Windows PC を<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>
+    </button>
+  </div>
+
+  <!-- ==================== 1. iPhone セクション ==================== -->
+  <section id="sec-iphone" class="device-section sec-iphone active">
+    <div class="sec-header">
+      <h2>🍎 iPhone（Safari）での<ruby>保存<rt>ほぞん</rt></ruby>と<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></h2>
+    </div>
+
+    <div class="route-card">
+      <span class="route-tag">おすすめ（<ruby>一番<rt>いちばん</rt></ruby>かんたん）</span>
+      <div class="route-title"><ruby>方法<rt>ほうほう</rt></ruby>A：フォルダを<ruby>探<rt>さが</rt></ruby>さず、そのまま Classroom アプリへ<ruby>送<rt>おく</rt></ruby>る</div>
+      <ol class="step-list">
+        <li>
+          <span class="badge">1</span>
+          <div>アプリの<span class="ui-key">CSV（またはHTML）の<ruby>保存先<rt>ほぞんさき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ ／ Classroomへ<ruby>送<rt>おく</rt></ruby>る</span>ボタンをおします。</div>
+        </li>
+        <li>
+          <span class="badge">2</span>
+          <div><ruby>画面<rt>がめん</rt></ruby>の<ruby>下<rt>した</rt></ruby>からメニュー（<ruby>共有<rt>きょうゆう</rt></ruby>シート）が<ruby>出<rt>で</rt></ruby>てきます。アプリアイコンを<ruby>横<rt>よこ</rt></ruby>にスライドして<span class="ui-key">Classroom</span>をおします。（※<ruby>見<rt>み</rt></ruby>つからないときは<ruby>一番右<rt>いちばんみぎ</rt></ruby>の「その<ruby>他<rt>ほか</rt></ruby>（…）」の<ruby>中<rt>なか</rt></ruby>にあります）</div>
+        </li>
+        <li>
+          <span class="badge">3</span>
+          <div><ruby>授業<rt>じゅぎょう</rt></ruby>クラスを<ruby>選<rt>えら</rt></ruby>び、<span class="ui-key"><ruby>課題<rt>かだい</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby></span>▶ <ruby>今日<rt>きょう</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びます。</div>
+        </li>
+        <li>
+          <span class="badge">4</span>
+          <div>ファイルが<ruby>入<rt>はい</rt></ruby>ったことを<ruby>確認<rt>かくにん</rt></ruby>し、かならず<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>ボタンをおして<ruby>完了<rt>かんりょう</rt></ruby>です。</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="route-card">
+      <span class="route-tag"><ruby>保存先<rt>ほぞんさき</rt></ruby>を<ruby>自分<rt>じぶん</rt></ruby>で<ruby>決<rt>き</rt></ruby>める</span>
+      <div class="route-title"><ruby>方法<rt>ほうほう</rt></ruby>B：iPhone<ruby>内<rt>ない</rt></ruby>のフォルダに<ruby>保存<rt>ほぞん</rt></ruby>してから<ruby>提出<rt>ていしゅつ</rt></ruby>する</div>
+      <ol class="step-list">
+        <li>
+          <span class="badge">1</span>
+          <div>ボタンをおして<ruby>出<rt>で</rt></ruby>てきたメニューを<ruby>下<rt>した</rt></ruby>へスクロールし、<span class="ui-key">"ファイル"に<ruby>保存<rt>ほぞん</rt></ruby></span>をおします。</div>
+        </li>
+        <li>
+          <span class="badge">2</span>
+          <div><span class="ui-key">このiPhone<ruby>内<rt>ない</rt></ruby></span>など<ruby>自分<rt>じぶん</rt></ruby>でわかりやすい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>び、<ruby>画面<rt>がめん</rt></ruby><ruby>右上<rt>みぎうえ</rt></ruby>の<span class="ui-key"><ruby>保存<rt>ほぞん</rt></ruby></span>をおします。</div>
+        </li>
+        <li>
+          <span class="badge">3</span>
+          <div>Google Classroom を<ruby>開<rt>ひら</rt></ruby>き、<ruby>課題<rt>かだい</rt></ruby>の<span class="ui-key">＋ <ruby>課題<rt>かだい</rt></ruby>を<ruby>追加<rt>ついか</rt></ruby></span>▶<span class="ui-key">ファイルをアップロード</span>から、さきほど<ruby>保存<rt>ほぞん</rt></ruby>したファイルを<ruby>選<rt>えら</rt></ruby>んで<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>をおします。</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="help-box">
+      <div class="help-title">🔍 <ruby>保存<rt>ほぞん</rt></ruby>したファイルがどこにあるか<ruby>分<rt>わ</rt></ruby>からなくなったときは？</div>
+      ・iPhone のホーム<ruby>画面<rt>がめん</rt></ruby>にある<strong><ruby>青色<rt>あおいろ</rt></ruby>のフォルダマーク「ファイル」アプリ</strong>を<ruby>開<rt>ひら</rt></ruby>き、<ruby>画面<rt>がめん</rt></ruby><ruby>下<rt>した</rt></ruby>の<strong>「<ruby>最近<rt>さいきん</rt></ruby>の<ruby>項目<rt>こうもく</rt></ruby>」</strong>または<strong>「ブラウズ」▶「ダウンロード」</strong>を<ruby>見<rt>み</rt></ruby>ると<ruby>見<rt>み</rt></ruby>つかります。<br>
+      ・Safari のアドレスバー<ruby>横<rt>よこ</rt></ruby>にある<strong><ruby>青<rt>あお</rt></ruby>い「↓」マーク</strong>をおし、「ダウンロード」▶ ファイル<ruby>横<rt>よこ</rt></ruby>の<strong><ruby>虫眼鏡<rt>むしめがね</rt></ruby>マーク（🔍）</strong>をおしても<ruby>開<rt>ひら</rt></ruby>けます。
+    </div>
+  </section>
+
+  <!-- ==================== 2. Android セクション ==================== -->
+  <section id="sec-android" class="device-section sec-android">
+    <div class="sec-header">
+      <h2>🤖 Android（Chrome）での<ruby>保存<rt>ほぞん</rt></ruby>と<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></h2>
+    </div>
+
+    <div class="route-card">
+      <span class="route-tag">おすすめ（<ruby>一番<rt>いちばん</rt></ruby>かんたん）</span>
+      <div class="route-title"><ruby>方法<rt>ほうほう</rt></ruby>A：<ruby>共有<rt>きょうゆう</rt></ruby>メニューからそのまま Classroom へ<ruby>送<rt>おく</rt></ruby>る</div>
+      <ol class="step-list">
+        <li>
+          <span class="badge">1</span>
+          <div>アプリの<span class="ui-key">CSV（またはHTML）の<ruby>保存先<rt>ほぞんさき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ ／ Classroomへ<ruby>送<rt>おく</rt></ruby>る</span>ボタンをおします。</div>
+        </li>
+        <li>
+          <span class="badge">2</span>
+          <div><ruby>画面<rt>がめん</rt></ruby>の<ruby>下<rt>した</rt></ruby>にアプリアイコンが<ruby>並<rt>なら</rt></ruby>びます。その<ruby>中<rt>なか</rt></ruby>から<span class="ui-key">Classroom</span>をおします。<br>
+          （※<strong><ruby>注意<rt>ちゅうい</rt></ruby>：</strong>ここで<ruby>何<rt>なに</rt></ruby>も<ruby>選<rt>えら</rt></ruby>ばずにメニューを<ruby>閉<rt>と</rt></ruby>じると、ファイルは<ruby>保存<rt>ほぞん</rt></ruby>されません）</div>
+        </li>
+        <li>
+          <span class="badge">3</span>
+          <div><ruby>授業<rt>じゅぎょう</rt></ruby>クラス ▶ <span class="ui-key"><ruby>課題<rt>かだい</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby></span>▶ <ruby>今日<rt>きょう</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>び、さいごに<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>ボタンをおします。</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="route-card">
+      <span class="route-tag">Google ドライブ<ruby>経由<rt>けいゆ</rt></ruby></span>
+      <div class="route-title"><ruby>方法<rt>ほうほう</rt></ruby>B：Google ドライブに<ruby>保存<rt>ほぞん</rt></ruby>してから Classroom で<ruby>選<rt>えら</rt></ruby>ぶ</div>
+      <ol class="step-list">
+        <li>
+          <span class="badge">1</span>
+          <div>ボタンをおして<ruby>出<rt>で</rt></ruby>てきたメニューから<span class="ui-key">ドライブ（Google ドライブ）</span>を<ruby>選<rt>えら</rt></ruby>び、<ruby>画面<rt>がめん</rt></ruby><ruby>右上<rt>みぎうえ</rt></ruby>の<span class="ui-key"><ruby>保存<rt>ほぞん</rt></ruby></span>をおします。</div>
+        </li>
+        <li>
+          <span class="badge">2</span>
+          <div>Google Classroom の<ruby>課題<rt>かだい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、<span class="ui-key">＋ <ruby>課題<rt>かだい</rt></ruby>を<ruby>追加<rt>ついか</rt></ruby></span>▶<span class="ui-key">ドライブ</span>▶「<ruby>最近<rt>さいきん</rt></ruby><ruby>使用<rt>しよう</rt></ruby>したアイテム」からファイルを<ruby>選<rt>えら</rt></ruby>んで<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>をおします。</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="help-box">
+      <div class="help-title">🔍 スマホ<ruby>本体<rt>ほんたい</rt></ruby>にダウンロードされたときは？</div>
+      ・スマホの<strong>「Files（ファイル）」アプリ</strong>を<ruby>開<rt>ひら</rt></ruby>き、<strong>「ダウンロード（Download）」</strong>フォルダの<ruby>中<rt>なか</rt></ruby>を<ruby>見<rt>み</rt></ruby>るとファイルが<ruby>入<rt>はい</rt></ruby>っています。
+    </div>
+  </section>
+
+  <!-- ==================== 3. Windows PC セクション ==================== -->
+  <section id="sec-windows" class="device-section sec-windows">
+    <div class="sec-header">
+      <h2>💻 Windows PC（Chrome / Edge）での<ruby>保存<rt>ほぞん</rt></ruby>と<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></h2>
+    </div>
+
+    <div class="route-card">
+      <span class="route-tag">パソコン<ruby>基本<rt>きほん</rt></ruby><ruby>手順<rt>てじゅん</rt></ruby></span>
+      <div class="route-title">「ダウンロード」フォルダから Google Classroom へ<ruby>添付<rt>てんぷ</rt></ruby>する</div>
+      <ol class="step-list">
+        <li>
+          <span class="badge">1</span>
+          <div>アプリの<span class="ui-key">CSV（またはHTML）の<ruby>保存先<rt>ほぞんさき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ ／ Classroomへ<ruby>送<rt>おく</rt></ruby>る</span>ボタンをクリックします。<br>
+          （※もし<ruby>黒<rt>くろ</rt></ruby>い「<ruby>共有<rt>きょうゆう</rt></ruby>」ウィンドウが<ruby>出<rt>で</rt></ruby>たときは、メールなどは<ruby>選<rt>えら</rt></ruby>ばず、ブラウザのダウンロードを<ruby>確認<rt>かくにん</rt></ruby>してください）</div>
+        </li>
+        <li>
+          <span class="badge">2</span>
+          <div>パソコンの<strong>「ダウンロード（Downloads）」フォルダ</strong>に、あなたのクラス<ruby>名<rt>めい</rt></ruby>・<ruby>学籍<rt>がくせき</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>・<ruby>氏名<rt>しめい</rt></ruby>がついたファイルが<ruby>保存<rt>ほぞん</rt></ruby>されます。<br>
+          （ブラウザ<ruby>画面<rt>がめん</rt></ruby>の<ruby>右上<rt>みぎうえ</rt></ruby>に<ruby>出<rt>で</rt></ruby>る「↓」マークをクリックすると、すぐに<ruby>確認<rt>かくにん</rt></ruby>できます）</div>
+        </li>
+        <li>
+          <span class="badge">3</span>
+          <div>Google Classroom の<ruby>課題<rt>かだい</rt></ruby>ページを<ruby>開<rt>ひら</rt></ruby>き、<ruby>画面<rt>がめん</rt></ruby><ruby>右側<rt>みぎがわ</rt></ruby>の<span class="ui-key">＋ <ruby>追加<rt>ついか</rt></ruby>または<ruby>作成<rt>さくせい</rt></ruby></span>▶<span class="ui-key">ファイル</span>をクリックします。</div>
+        </li>
+        <li>
+          <span class="badge">4</span>
+          <div><span class="ui-key"><ruby>参照<rt>さんしょう</rt></ruby>（Browse）</span>をクリックし、<strong>「ダウンロード」フォルダ</strong>からファイルを<ruby>選<rt>えら</rt></ruby>んで<ruby>開<rt>ひら</rt></ruby>き、<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>をクリックします。</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="help-box">
+      <div class="help-title">💡 パソコンで<ruby>毎回<rt>まいかい</rt></ruby>「デスクトップ」など<ruby>好<rt>す</rt></ruby>きなフォルダを<ruby>選<rt>えら</rt></ruby>びたいときは？</div>
+      ・<strong>Chrome の<ruby>設定<rt>せってい</rt></ruby>：</strong><ruby>右上<rt>みぎうえ</rt></ruby>の「︙」▶「<ruby>設定<rt>せってい</rt></ruby>」▶「ダウンロード」▶<strong>「ダウンロード<ruby>前<rt>まえ</rt></ruby>に<ruby>各<rt>かく</rt></ruby>ファイルの<ruby>保存<rt>ほぞん</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する」</strong>をオンにします。<br>
+      ・<strong>Edge の<ruby>設定<rt>せってい</rt></ruby>：</strong><ruby>右上<rt>みぎうえ</rt></ruby>の「…」▶「<ruby>設定<rt>せってい</rt></ruby>」▶「ダウンロード」▶<strong>「ダウンロード<ruby>時<rt>じ</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>を<ruby>毎回<rt>まいかい</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>する」</strong>をオンにします。<br>
+      ・または、キーボードの <strong>Ctrl キーをおしながら J キー（Ctrl + J）</strong>をおすと、いまダウンロードしたファイルの<ruby>場所<rt>ばしょ</rt></ruby>がすぐに<ruby>開<rt>ひら</rt></ruby>きます。
+    </div>
+  </section>
+
+  <!-- ==================== どの端末でも使える最終手段 ==================== -->
+  <div class="fallback-section">
+    <h3>🆘 どうしてもファイルの<ruby>保存<rt>ほぞん</rt></ruby>や<ruby>添付<rt>てんぷ</rt></ruby>がうまくいかないとき（<ruby>共通<rt>きょうつう</rt></ruby>）</h3>
+    <p>
+      アプリの<strong>【5】Classroom</strong>タブの<ruby>一番下<rt>いちばんした</rt></ruby>にある<strong>「<ruby>文字<rt>もじ</rt></ruby>をコピーして<ruby>提出<rt>ていしゅつ</rt></ruby>」</strong>の<ruby>枠<rt>わく</rt></ruby>の<ruby>右上<rt>みぎうえ</rt></ruby>にある<span class="ui-key">コピー（📋）</span>マークをおしてください。<br>
+      そのあと Google Classroom の<ruby>課題<rt>かだい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、<span class="ui-key">＋ <ruby>追加<rt>ついか</rt></ruby>または<ruby>作成<rt>さくせい</rt></ruby></span>▶<span class="ui-key">ドキュメント</span>を<ruby>作<rt>つく</rt></ruby>って<strong>「<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>け（ペースト）」</strong>をするか、<strong>「<ruby>限定<rt>げんてい</rt></ruby><ruby>公開<rt>こうかい</rt></ruby>のコメント」</strong>に<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けて<span class="ui-key"><ruby>提出<rt>ていしゅつ</rt></ruby></span>してください。
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function switchDevice(target) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-target') === target);
+    });
+    document.querySelectorAll('.device-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'sec-' + target);
+    });
+  }
+</script>
+
+</body>
+</html>
